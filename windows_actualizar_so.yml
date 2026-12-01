@@ -1,6 +1,6 @@
 ---
 - name: Windows - Dejar el S.O. actualizado
-  hosts: windows_targets
+  hosts: all
   gather_facts: false
 
   tasks:

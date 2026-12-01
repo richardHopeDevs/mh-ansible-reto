@@ -1,6 +1,6 @@
 ---
 - name: Linux - Verificar servicios críticos
-  hosts: linux_targets
+  hosts: all
   become: true
   vars:
     servicios_criticos:

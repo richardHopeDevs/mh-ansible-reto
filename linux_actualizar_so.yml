@@ -1,6 +1,6 @@
 ---
 - name: Linux - Dejar el S.O. actualizado
-  hosts: linux_targets
+  hosts: all
   become: true
 
   tasks:

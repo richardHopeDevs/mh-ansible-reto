@@ -1,6 +1,6 @@
 ---
 - name: Windows - Verificar uso de CPU
-  hosts: windows_targets
+  hosts: all
   gather_facts: false
   vars:
     umbral_cpu_max: 85

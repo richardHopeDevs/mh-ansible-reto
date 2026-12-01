@@ -1,6 +1,6 @@
 ---
 - name: Windows - Crear usuario hacienda
-  hosts: windows_targets
+  hosts: all
   gather_facts: false
   vars:
     usuario_nombre: "hacienda"

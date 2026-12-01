@@ -1,6 +1,6 @@
 ---
 - name: Windows - Chequear servicios de Windows
-  hosts: windows_targets
+  hosts: all
   gather_facts: false
   vars:
     servicios_windows:

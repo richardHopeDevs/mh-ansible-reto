@@ -1,6 +1,6 @@
 ---
 - name: Linux - Validar espacio en disco
-  hosts: linux_targets
+  hosts: all
   gather_facts: true
   vars:
     umbral_uso_porcentaje: 85

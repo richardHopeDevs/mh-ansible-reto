@@ -1,6 +1,6 @@
 ---
 - name: Linux - Crear usuario hacienda
-  hosts: linux_targets
+  hosts: all
   become: true
   vars:
     usuario_nombre: "hacienda"
