@@ -1,0 +1,28 @@
+---
+- name: Windows - Chequear servicios de Windows
+  hosts: windows_targets
+  gather_facts: false
+  vars:
+    servicios_windows:
+      - W32Time
+      - WinRM
+      - EventLog
+      - Spooler
+
+  tasks:
+    - name: Consultar información de los servicios especificados
+      ansible.windows.win_service_info:
+        name: "{{ item }}"
+      loop: "{{ servicios_windows }}"
+      register: win_services_status
+
+    - name: Validar que todos los servicios estén en estado 'started'
+      ansible.builtin.assert:
+        that:
+          - "item.exists"
+          - "item.services[0].state == 'started'"
+        fail_msg: "CRÍTICO: El servicio {{ item.item }} no está iniciado o no existe."
+        success_msg: "OK: El servicio {{ item.item }} está iniciado."
+      loop: "{{ win_services_status.results }}"
+      loop_control:
+        label: "{{ item.item }}"

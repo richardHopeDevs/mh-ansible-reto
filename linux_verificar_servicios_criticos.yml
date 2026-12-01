@@ -1,0 +1,22 @@
+---
+- name: Linux - Verificar servicios críticos
+  hosts: linux_targets
+  become: true
+  vars:
+    servicios_criticos:
+      - sshd
+      - chronyd
+      - firewalld
+
+  tasks:
+    - name: Obtener estado actual de los servicios
+      ansible.builtin.service_facts:
+
+    - name: Validar que cada servicio crítico esté en ejecución
+      ansible.builtin.assert:
+        that:
+          - "ansible_facts.services[item + '.service'] is defined"
+          - "ansible_facts.services[item + '.service'].state == 'running'"
+        fail_msg: "CRÍTICO: El servicio {{ item }} no está activo."
+        success_msg: "OK: El servicio {{ item }} está activo y ejecutándose."
+      loop: "{{ servicios_criticos }}"

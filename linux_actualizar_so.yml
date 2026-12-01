@@ -1,0 +1,26 @@
+---
+- name: Linux - Dejar el S.O. actualizado
+  hosts: linux_targets
+  become: true
+
+  tasks:
+    - name: Actualizar todos los paquetes en familia RedHat
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        update_cache: true
+      when: ansible_os_family == "RedHat"
+      register: dnf_result
+
+    - name: Actualizar todos los paquetes en familia Debian
+      ansible.builtin.apt:
+        upgrade: dist
+        update_cache: true
+      when: ansible_os_family == "Debian"
+      register: apt_result
+
+    - name: Reiniciar servidor si se aplicaron actualizaciones críticas
+      ansible.builtin.reboot:
+        msg: "Reinicio automático tras actualización de S.O. por Ansible"
+        reboot_timeout: 600
+      when: (dnf_result is changed) or (apt_result is changed)

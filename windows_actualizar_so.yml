@@ -1,0 +1,15 @@
+---
+- name: Windows - Dejar el S.O. actualizado
+  hosts: windows_targets
+  gather_facts: false
+
+  tasks:
+    - name: Instalar actualizaciones críticas y de seguridad
+      ansible.windows.win_updates:
+        category_names:
+          - CriticalUpdates
+          - SecurityUpdates
+          - UpdateRollups
+        state: installed
+        reboot: true
+        reboot_timeout: 1200

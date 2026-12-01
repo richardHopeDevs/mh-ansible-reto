@@ -1,0 +1,20 @@
+---
+- name: Windows - Verificar uso de CPU
+  hosts: windows_targets
+  gather_facts: false
+  vars:
+    umbral_cpu_max: 85
+
+  tasks:
+    - name: Obtener porcentaje actual de carga de CPU
+      ansible.windows.win_shell: |
+        (Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average
+      register: cpu_load
+      changed_when: false
+
+    - name: Validar que el uso de CPU esté bajo el umbral
+      ansible.builtin.assert:
+        that:
+          - "(cpu_load.stdout | trim | int) < umbral_cpu_max"
+        fail_msg: "ALERTA: Uso de CPU alto en {{ inventory_hostname }} ({{ cpu_load.stdout | trim }}%)."
+        success_msg: "OK: Uso de CPU normal en {{ inventory_hostname }} ({{ cpu_load.stdout | trim }}%)."

@@ -1,0 +1,16 @@
+---
+- name: Linux - Validar espacio en disco
+  hosts: linux_targets
+  gather_facts: true
+  vars:
+    umbral_uso_porcentaje: 85
+
+  tasks:
+    - name: Verificar porcentaje de uso en sistemas de archivos locales
+      ansible.builtin.assert:
+        that:
+          - "((item.size_total - item.size_available) / item.size_total * 100) | round(2) < umbral_uso_porcentaje"
+        fail_msg: "ALERTA: Partición {{ item.mount }} al {{ ((item.size_total - item.size_available) / item.size_total * 100) | round(2) }}% de uso."
+        success_msg: "OK: Partición {{ item.mount }} al {{ ((item.size_total - item.size_available) / item.size_total * 100) | round(2) }}% de uso."
+      loop: "{{ ansible_mounts }}"
+      when: item.size_total > 0

@@ -1,0 +1,20 @@
+---
+- name: Windows - Crear usuario hacienda
+  hosts: windows_targets
+  gather_facts: false
+  vars:
+    usuario_nombre: "hacienda"
+    # En producción, inyectar mediante Ansible Vault o AAP Credentials
+    usuario_password: "CambioTemporal2026!"
+
+  tasks:
+    - name: Crear usuario local hacienda
+      ansible.windows.win_user:
+        name: "{{ usuario_nombre }}"
+        fullname: "Usuario Operativo Hacienda"
+        password: "{{ usuario_password }}"
+        password_never_expires: true
+        update_password: on_create
+        groups:
+          - Users
+        state: present
